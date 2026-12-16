@@ -207,7 +207,7 @@ Segundo o fabricante, o sensor opera entre 0 e 50~$^{\circ}$C e entre 20\% e 90\
 
 \subsubsection{Atuadores: relé e válvula solenoide}
 
-Os atuadores são os componentes que agem sobre o ambiente a partir dos comandos do microcontrolador. Na irrigação é comum encontrar válvula solenoide de 12~V, que abre ou fecha a passagem de água conforme sua bobina é energizada. Como o microcontrolador opera com baixa tensão e corrente, a válvula é comandada por meio de um relé, que funciona como uma chave eletromecânica capaz de controlar um circuito de maior potência a partir de um sinal de baixa potência \cite{ngoma2025}.
+Os atuadores são os componentes que agem sobre o ambiente a partir dos comandos do microcontrolador. Na irrigação é comum encontrar válvula solenoide de 12~V em \sigla{DC}{corrente contínua}, que abre ou fecha a passagem de água conforme sua bobina é energizada. Como o microcontrolador opera com baixa tensão e corrente, a válvula é comandada por meio de um relé, que funciona como uma chave eletromecânica capaz de controlar um circuito de maior potência a partir de um sinal de baixa potência \cite{ngoma2025}.
 
 Essa configuração é comum em sistemas de irrigação automatizados. Em um sistema de gotejamento baseado no ESP32, por exemplo, o microcontrolador verifica periodicamente a umidade do solo e abre a válvula solenoide quando o solo está seco \cite{pereira2023}. A escolha do relé em sistemas de irrigação também se deve à sua facilidade de uso e à ampla disponibilidade no mercado \cite{ngoma2025}. As Figuras~\ref{fig:rele} e~\ref{fig:valvula} mostram um módulo relé e uma válvula solenoide.
 
@@ -222,7 +222,7 @@ Essa configuração é comum em sistemas de irrigação automatizados. Em um sis
 \begin{figure}[!htbp]
   \centering
   \includegraphics[width=0.35\textwidth]{figuras/valvula.jpg}
-  \caption{Válvula solenoide de 12 V}
+  \caption{Válvula solenoide de 12~V DC}
   \label{fig:valvula}
   \fonte{\citeonline{autocorevalvula2026}}
 \end{figure}
@@ -244,7 +244,7 @@ O I2C é um barramento serial que utiliza apenas duas linhas, uma de dados (SDA)
 
 \subsection{Microcontroladores e plataformas embarcadas}
 
-Os microcontroladores e as plataformas embarcadas são responsáveis por ler os sensores, processar os dados e acionar os atuadores, compondo a camada de percepção da arquitetura IoT. Em uma revisão de 115 trabalhos sobre IoT agrícola, as placas de desenvolvimento baseadas em Arduino foram as mais utilizadas, enquanto as plataformas comerciais foram as menos adotadas, provavelmente pela pouca flexibilidade para desenvolvimentos personalizados \cite{chamara2022}. A seguir, são apresentadas três das plataformas mais empregadas nesse tipo de aplicação, os microcontroladores ESP32 e Arduino e o computador de placa única Raspberry Pi, comparados ao final quanto às suas principais características.
+Os microcontroladores e as plataformas embarcadas são responsáveis por ler os sensores, processar os dados e acionar os atuadores, compondo a camada de percepção da arquitetura IoT. A seguir, são apresentadas três plataformas empregadas nesse tipo de aplicação, os microcontroladores ESP32 e Arduino e o computador de placa única Raspberry Pi, e, ao final, a justificativa da plataforma adotada neste trabalho.
 
 \subsubsection{ESP32}
 
@@ -294,37 +294,9 @@ Esse poder de processamento permite aplicações mais complexas, como aprendizad
 \end{figure}
 
 
-\subsubsection{Comparativo entre plataformas}
+\subsubsection{Plataforma adotada}
 
-As três plataformas atendem a necessidades distintas. O Arduino Uno é adequado para controle local simples, o ESP32 reúne leitura de sensores e conectividade sem fio em uma única placa, e o Raspberry Pi oferece maior capacidade de processamento, mas depende de periféricos externos para leituras analógicas. A Tabela~\ref{tab:comparativo-plataformas} resume as principais características.
-
-\begin{table}[htbp]
-  \centering
-  \caption{Comparativo entre as plataformas embarcadas}
-  \label{tab:comparativo-plataformas}
-  \small
-  \begin{tabular}{p{3.2cm} p{3.4cm} p{3.4cm} p{3.4cm}}
-    \hline
-    \textbf{Característica} & \textbf{Arduino Uno R3} & \textbf{ESP32} & \textbf{Raspberry Pi 4B} \\
-    \hline
-    Tipo & Microcontrolador & SoC microcontrolado & Computador de placa única \\
-    Processador & ATmega328P (8 bits) & Xtensa LX6 (32 bits, até 2 núcleos) & Cortex-A72 (64 bits, 4 núcleos) \\
-    Frequência & 16 MHz & Até 240 MHz & 1,5 GHz \\
-    Memória RAM & 2 KB & 520 KB & 1 a 8 GB \\
-    Entradas analógicas & 6 (ADC de 10 bits) & Até 18 (ADC de 12 bits) & Não possui \\
-    Conectividade sem fio & Não possui & Wi-Fi b/g/n e Bluetooth & Wi-Fi ac e Bluetooth 5.0 \\
-    Sistema operacional & Não (firmware) & Não (firmware) & Sim (Linux) \\
-    Faixa de preço\textsuperscript{*} & R\$ 28,00--57,72 & R\$ 27,33--61,90 & R\$ 495,70--920,00 \\
-    \hline
-  \end{tabular}
-  \fonte{Elaborado pelo autor com base em \citeonline{arduinouno},
-  \citeonline{espressif} e \citeonline{raspberrypi4}. \textsuperscript{*}Valores
-  consultados em lojas nacionais em outubro de 2026}
-\end{table}
-
-Quanto ao tipo, o Arduino Uno e o ESP32 são microcontroladores, que executam um único programa gravado na memória, o firmware, sem sistema operacional, enquanto o Raspberry Pi é um computador completo, que executa o Linux. Essa diferença aparece no processador e na memória. O ATmega328P do Arduino é de 8 bits, opera a 16~MHz e tem apenas 2~KB de RAM, o que restringe o programa a tarefas simples. O ESP32 tem processador de 32 bits, com até dois núcleos a 240~MHz, e 520~KB de RAM, o suficiente para ler sensores, fazer os cálculos de irrigação e manter conexões seguras com a internet ao mesmo tempo. Já o Raspberry Pi 4B, com quatro núcleos de 64 bits a 1,5~GHz e de 1 a 8~GB de RAM, tem capacidade muito superior à exigida por essas tarefas.
-
-Nas entradas analógicas, o Arduino oferece 6 canais com conversor de 10 bits, que entrega valores de 0 a 1023, e o ESP32 oferece até 18 canais com conversor de 12 bits, que entrega valores de 0 a 4095. Ambos podem ler diretamente o sensor de umidade do solo, o que não acontece com o Raspberry Pi, que não tem conversor e depende de um módulo externo. Na conectividade, o ESP32 e o Raspberry Pi têm Wi-Fi e Bluetooth integrados, enquanto o Arduino Uno precisa de módulos adicionais para se conectar à internet. Por fim, a faixa de preço mostra que o Arduino e o ESP32 custam valores semelhantes, entre cerca de R\$~27 e R\$~62, enquanto o Raspberry Pi custa de R\$~496 a R\$~920. Assim, pelo mesmo preço do Arduino, o ESP32 reúne a conectividade sem fio e a capacidade de processamento necessárias a um dispositivo de irrigação conectado.
+Este trabalho adota o ESP32, porque ele reúne em uma única placa o que o dispositivo de campo precisa: entradas analógicas para o sensor de umidade do solo, Wi-Fi integrado e processamento suficiente para ler os sensores, calcular a irrigação e manter conexões seguras com a internet. Com isso, dispensa o módulo de rede que o Arduino Uno exigiria e o conversor analógico-digital externo de que o Raspberry Pi depende. O custo também pesou na escolha. Em consulta a lojas nacionais em outubro de 2026, o ESP32 tinha preço próximo ao do Arduino Uno e bem inferior ao do Raspberry Pi 4B. A mudança do primeiro protótipo, baseado em Raspberry Pi, para o ESP32 é descrita na Seção~\ref{sec:processo-desenvolvimento}.
 
 \section{Comunicação em sistemas IoT}
  

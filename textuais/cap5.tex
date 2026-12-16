@@ -147,7 +147,7 @@ A camada de percepção corresponde ao dispositivo de campo. Ela é uma única c
 \subsection{Hardware do dispositivo de campo}
 \label{sec:hardware}
 
-O dispositivo de campo é formado pelos componentes descritos na fundamentação teórica e listados na Tabela~\ref{tab:componentes}. O ESP32 concentra a leitura dos sensores, o cálculo da irrigação e a comunicação com a API. O sensor de umidade do solo é do tipo resistivo e é ligado a uma entrada analógica do ESP32, o DHT11 usa um pino digital, o display LCD 16x2 se comunica pelo barramento I2C e o módulo relé, ligado a uma saída digital, abre e fecha o circuito de 12~V da válvula solenoide.
+O dispositivo de campo é formado pelos componentes descritos na fundamentação teórica e listados na Tabela~\ref{tab:componentes}. O ESP32 concentra a leitura dos sensores, o cálculo da irrigação e a comunicação com a API. O sensor de umidade do solo é do tipo resistivo e é ligado a uma entrada analógica do ESP32, o DHT11 usa um pino digital, o display LCD 16x2 se comunica pelo barramento I2C e o módulo relé, ligado a uma saída digital, abre e fecha o circuito de 12~V DC da válvula solenoide.
 
 \begin{table}[!htbp]
   \centering
@@ -166,9 +166,9 @@ O dispositivo de campo é formado pelos componentes descritos na fundamentação
     Sensor de umidade do solo resistivo & Umidade do solo, por entrada analógica & 1 & 15--50 \\
     DHT11 & Temperatura e umidade do ar & 1 & 10--20 \\
     Módulo relé & Acionamento da válvula & 1 & 10--20 \\
-    Válvula solenoide 12~V & Liberação da água para o gotejamento & 1 & 50--80 \\
+    Válvula solenoide 12~V DC & Liberação da água para o gotejamento & 1 & 50--80 \\
     Display LCD 16x2 com módulo I2C & Exibição local das leituras e do estado & 1 & 20--30 \\
-    Fonte de 12~V & Alimentação da válvula & 1 & 10--20 \\
+    Fonte de 12~V DC & Alimentação da válvula & 1 & 10--20 \\
     Fonte USB de 5~V & Alimentação do ESP32 & 1 & 15--25 \\
     Fios, conectores e protoboard & Ligações & -- & 35--50 \\
     \hline
@@ -178,7 +178,7 @@ O dispositivo de campo é formado pelos componentes descritos na fundamentação
   \fonte{Elaborado pelo autor, com preços consultados em lojas nacionais em outubro de 2026}
 \end{table}
 
-A Tabela~\ref{tab:ligacoes} indica os pinos do ESP32 usados por cada componente, e a Figura~\ref{fig:esquema} apresenta o esquema de ligação do sistema completo. O sensor de umidade do solo foi ligado ao GPIO 34, que pertence ao primeiro conversor analógico-digital (ADC1) do ESP32, porque o segundo conversor (ADC2) não pode ser usado enquanto o Wi-Fi está ativo. O display usa os pinos padrão do barramento I2C no ESP32, e o relé começa desligado assim que o pino é configurado. A válvula e o ESP32 trabalham com tensões diferentes, por isso a válvula é alimentada por uma fonte própria de 12~V, e apenas o sinal de controle do relé sai do ESP32. O protótipo montado é apresentado no Capítulo~\ref{textuais/cap6}, na Figura~\ref{fig:prototipo}.
+A Tabela~\ref{tab:ligacoes} indica os pinos do ESP32 usados por cada componente, e a Figura~\ref{fig:esquema} apresenta o esquema de ligação do sistema completo. O sensor de umidade do solo foi ligado ao GPIO 34, que pertence ao primeiro conversor analógico-digital (ADC1) do ESP32, porque o segundo conversor (ADC2) não pode ser usado enquanto o Wi-Fi está ativo. O display usa os pinos padrão do barramento I2C no ESP32, e o relé começa desligado assim que o pino é configurado. A válvula e o ESP32 trabalham com tensões diferentes, por isso a válvula é alimentada por uma fonte própria de 12~V DC, e apenas o sinal de controle do relé sai do ESP32. O protótipo montado é apresentado no Capítulo~\ref{textuais/cap6}, na Figura~\ref{fig:prototipo}.
 
 \begin{table}[!htbp]
   \centering
@@ -863,14 +863,14 @@ A tela de histórico (Figura~\ref{fig:tela-historico}) apresenta três gráficos
   \fonte{Elaborado pelo autor}
 \end{figure}
 
-A tela de configurações (Figura~\ref{fig:tela-configuracoes}) é dividida em quatro blocos. O primeiro, visível apenas para o Administrador/Operador, tem os botões Novo usuário e Nova cultura, que abrem as telas de cadastro. O bloco Localização tem o campo da latitude da área, usada no cálculo da radiação extraterrestre, e o botão Salvar Latitude. O bloco Cultura tem as listas de seleção da cultura e da fase de crescimento e o campo do coeficiente de cultura calculado, que não pode ser editado, pois o K$_c$ é obtido do catálogo a partir da cultura e da fase escolhidas (RN13). Na captura, a cultura tomate na fase 3 resulta em um K$_c$ de 0,4, valor cadastrado no catálogo durante os testes. Esse valor está abaixo do indicado pela FAO-56 para a fase intermediária do tomate, de 1,15 \cite{allen1998}, e corresponde a um erro de cadastro no catálogo, discutido na Seção~\ref{sec:discussao}. Por fim, o bloco Parâmetros Agronômicos reúne os campos da umidade mínima do solo, que é o limiar de irrigação, dos espaçamentos entre plantas e entre linhas, da vazão do gotejador, do número de gotejadores por planta e da quantidade total de plantas, usados nas Equações~\ref{eq:volume-planta} a~\ref{eq:tempo-manual}. Cada bloco tem o seu próprio botão de salvar, e cada alteração salva gera um comando para o dispositivo.
+A tela de configurações (Figura~\ref{fig:tela-configuracoes}) é dividida em quatro blocos. O primeiro, visível apenas para o Administrador/Operador, tem os botões Novo usuário e Nova cultura, que abrem as telas de cadastro. O bloco Localização tem o campo da latitude da área, usada no cálculo da radiação extraterrestre, e o botão Salvar Latitude. O bloco Cultura tem as listas de seleção da cultura e da fase de crescimento e o campo do coeficiente de cultura calculado, que não pode ser editado, pois o K$_c$ é obtido do catálogo a partir da cultura e da fase escolhidas (RN13). Na captura, a cultura tomate na fase 3 resulta em um K$_c$ de 0,4, valor cadastrado no catálogo durante os testes. Esse valor está abaixo do indicado pela FAO-56 para a fase intermediária do tomate, de 1,15 \cite{allen1998}, e corresponde a um erro de cadastro no catálogo, discutido na Seção~\ref{sec:discussao}. Por fim, o bloco Parâmetros Agronômicos reúne os campos da umidade mínima do solo, que é o limiar de irrigação, dos espaçamentos entre plantas e entre linhas, da vazão do gotejador, do número de gotejadores por planta e da quantidade total de plantas, usados nas Equações~\ref{eq:volume-planta} a~\ref{eq:tempo-manual}. Os campos da tela foram definidos a partir dos dados que o cálculo da irrigação exige. A latitude é necessária para obter a radiação extraterrestre usada na equação de Hargreaves-Samani \cite{allen1998,hargreaves1985}, a cultura e a fase determinam o K$_c$ \cite{allen1998,albuquerque2021planilha}, e o limiar mínimo segue a abordagem de manejo baseada na umidade do solo \cite{datta2023}. Os espaçamentos, a vazão e o número de gotejadores e de plantas convertem a lâmina em volume e tempo de irrigação. Cada bloco tem o seu próprio botão de salvar, e cada alteração salva gera um comando para o dispositivo.
 
 \begin{figure}[!htbp]
   \centering
   \imagemsombra[width=0.85\textwidth]{figuras/Tela_Configuracao.jpg}
   \caption{Tela de configurações}
   \label{fig:tela-configuracoes}
-  \fonte{Elaborado pelo autor}
+  \fonte{Elaborado pelo autor, com parâmetros baseados em \citeonline{allen1998} e \citeonline{hargreaves1985}}
 \end{figure}
 
 Por fim, duas telas são exclusivas do Administrador/Operador. A tela de cadastro de culturas (Figura~\ref{fig:tela-cultura}) tem o campo do nome da cultura e quatro campos para o K$_c$ de cada fase de crescimento, da fase 1 à fase 4, além dos botões Cadastrar e Voltar. A cultura cadastrada passa a aparecer na lista de seleção da tela de configurações. A tela de cadastro de usuários (Figura~\ref{fig:tela-cadastro}) tem os campos de nome, e-mail, senha inicial e confirmação da senha, além da lista Permissão, em que se escolhe o perfil do novo usuário, Administrador/Operador ou Visualizador. Ao clicar em Cadastrar, a API cria a conta no Firebase Authentication e o registro na coleção \texttt{usuarios}.
