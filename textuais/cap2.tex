@@ -11,7 +11,8 @@ técnicas mais recentes.
 Cada solução é descrita em uma seção própria. As Seções~\ref{sec:hydrawise},
 \ref{sec:netbeat} e~\ref{sec:valley} apresentam três soluções comerciais, e a
 Seção~\ref{sec:campos} apresenta uma plataforma acadêmica de baixo custo. Por
-fim, a Seção~\ref{sec:comparativo-trabalhos} compara essas soluções abordadas.
+fim, a Seção~\ref{sec:comparativo-trabalhos} compara essas soluções com o sistema
+proposto.
 
 % =====================================================================
 
@@ -106,77 +107,88 @@ de obra especializada para desenvolvimento e manutenção \cite{campos2021}.
 \section{Comparativo entre os trabalhos}
 \label{sec:comparativo-trabalhos}
 
-A Tabela~\ref{tab:comparativo-trabalhos} compara as soluções apresentadas a
-partir de oito critérios. Cada critério é explicado a seguir.
+A Tabela~\ref{tab:comparativo-trabalhos} compara as soluções apresentadas e
+o sistema proposto neste trabalho a partir de oito critérios. Cada critério é explicado a seguir.
 
 \begin{table}[htbp]
   \centering
-  \caption{Comparativo entre os trabalhos relacionados}
+  \caption{Comparativo entre os trabalhos relacionados e o sistema proposto}
   \label{tab:comparativo-trabalhos}
   \scriptsize
+  \setlength{\tabcolsep}{4pt}
   \renewcommand{\arraystretch}{1.25}
-  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.1cm}
+  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{1.9cm}
+                                >{\raggedright\arraybackslash}X
                                 >{\raggedright\arraybackslash}X
                                 >{\raggedright\arraybackslash}X
                                 >{\raggedright\arraybackslash}X
                                 >{\raggedright\arraybackslash}X}
     \hline
     \textbf{Critério} & \textbf{Hydrawise} & \textbf{NetBeat} &
-    \textbf{Valley Scheduling} & \textbf{\citeonline{campos2021}}\\
+    \textbf{Valley Scheduling} & \textbf{\citeonline{campos2021}} &
+    \textbf{Sistema proposto} \\
     \hline
     Público-alvo &
     Residências e profissionais de paisagismo &
     Desde grandes áreas até pequenos produtores &
     Produtores rurais com pivô, linear ou gotejamento &
-    Pesquisa em casa de vegetação \\
+    Pesquisa em casa de vegetação &
+    Pequenos produtores, com gotejamento em pequenas áreas \\
     \hline
     Base para decidir a irrigação &
     Possibilita ajustar os programas pela previsão do tempo &
     Possibilita recomendações por modelos dinâmicos de cultura &
     Possibilita recomendações por algoritmo ou por dados medidos &
-    Aciona quando a umidade do solo cai abaixo do limiar \\
+    Aciona quando a umidade do solo cai abaixo do limiar &
+    Limiar de umidade define quando irrigar; FAO-56 define quanto \\
     \hline
     Variáveis consideradas &
     Dados meteorológicos externos; pode receber sensores &
     Solo, planta, clima e hidráulica &
     Solo, cultura, fase e clima &
-    Umidade do solo, temperatura e umidade do ar \\
+    Umidade do solo, temperatura e umidade do ar &
+    Umidade do solo, temperatura do ar, latitude, cultura e fase \\
     \hline
     Forma de atuação &
     Possibilita controle automático e manual dos setores &
     Possibilita controlar irrigação e fertirrigação &
     Fornece recomendação; a aplicação fica a cargo do produtor &
-    Acionamento de válvulas por relés\\
+    Acionamento de válvulas por relés &
+    Acionamento de válvula por relé, nos modos automático e manual \\
     \hline
     Acesso remoto &
     Aplicativo e navegador &
     Computador e celular &
     Celular, tablet e computador &
-    Apenas SMS com o estado da irrigação \\
+    Apenas SMS com o estado da irrigação &
+    Painel web, com envio de comandos \\
     \hline
     Histórico de dados &
     Varia conforme o plano contratado &
     Dados processados em nuvem &
     Relatório ao fim da safra &
-    Cartão de memória, com coleta manual\\
+    Cartão de memória, com coleta manual &
+    Banco de dados em nuvem, consultado pelo painel \\
     \hline
     Comunicação &
     Wi-Fi &
     Wi-Fi, celular, LoRa e outras &
     Internet, conforme os equipamentos integrados &
-    GSM (SMS)\\
+    GSM (SMS) &
+    Wi-Fi \\
     \hline
     Abertura da solução &
     Proprietária &
     Proprietária &
     Proprietária &
-    Código aberto\\
+    Código aberto &
+    Código aberto \\
     \hline
   \end{tabularx}
   \fonte{Elaborado pelo autor com base em \citeonline{hunterhydrawise},
   \citeonline{israelagri2018netbeat}, \citeonline{e4cnetbeat},
-  \citeonline{valmont2018}, \citeonline{valleyscheduling} e
-  \citeonline{campos2021}}
+  \citeonline{valmont2018}, \citeonline{valleyscheduling},
+  \citeonline{campos2021} e no sistema desenvolvido}
 \end{table}
 
 O público-alvo indica a quem cada solução se destina e em que escala
@@ -184,53 +196,65 @@ ela opera. O Hydrawise atende residências e profissionais de paisagismo, o
 NetBeat abrange desde grandes áreas até pequenos produtores, e o Valley
 Scheduling é voltado a produtores rurais que irrigam por pivô, sistema linear ou
 gotejamento. A plataforma de \citeonline{campos2021} foi concebida para pesquisa
-em casa de vegetação e estufas.
+em casa de vegetação e estufas. O sistema proposto é voltado a pequenos
+produtores que irrigam pequenas áreas por gotejamento.
 
 A base para decidir a irrigação corresponde ao critério usado para
 definir quando e quanto irrigar. O Hydrawise ajusta os programas pela previsão
 do tempo, o NetBeat recomenda a irrigação por modelos dinâmicos de cultura e o
 Valley Scheduling gera recomendações por algoritmo ou por dados medidos em
 campo. A plataforma de \citeonline{campos2021} apenas aciona a irrigação quando
-a umidade do solo cai abaixo de um limiar.
+a umidade do solo cai abaixo de um limiar. O sistema proposto também usa o limiar
+de umidade para decidir quando irrigar, mas calcula quanto irrigar pelo método
+FAO-56.
 
 As variáveis consideradas são as informações que alimentam essa
 decisão. As soluções comerciais utilizam um conjunto mais amplo de dados, que
 inclui informações de solo, de cultura, de clima e, no caso do NetBeat, de
 sensores de planta e hidráulicos. A plataforma de \citeonline{campos2021} mede apenas três variáveis: umidade do
-solo, temperatura e umidade do ar.
+solo, temperatura e umidade do ar. O sistema proposto mede essas mesmas três
+variáveis e considera ainda a latitude, a cultura e a fase de desenvolvimento. A
+umidade do ar é exibida no painel, mas não entra no cálculo da irrigação.
 
 A forma de atuação indica se a solução executa a irrigação ou apenas
 orienta o produtor. O Hydrawise e o NetBeat controlam diretamente os setores de
 irrigação, e o NetBeat também a fertirrigação. O Valley Scheduling apenas
 fornece recomendações, cabendo ao produtor aplicá-las. A plataforma de
-\citeonline{campos2021} aciona válvulas por meio de relés.
+\citeonline{campos2021} aciona válvulas por meio de relés. O
+sistema proposto também aciona a válvula por relé, nos modos automático e manual.
 
 O acesso remoto refere-se à possibilidade de acompanhar e comandar o
 sistema a distância. As três soluções comerciais oferecem acesso por aplicativo,
 navegador ou computador. A plataforma de \citeonline{campos2021} limita-se ao
-envio de mensagens SMS com o estado da irrigação, sem permitir comandos. 
+envio de mensagens SMS com o estado da irrigação, sem permitir comandos. No
+sistema proposto, o painel web permite acompanhar as leituras e enviar comandos
+ao dispositivo.
 
 O histórico de dados indica como as informações ficam disponíveis para
 consulta posterior. No Hydrawise, a extensão do histórico depende do plano
 contratado; no NetBeat, os dados são processados em nuvem; e no Valley
 Scheduling, o produtor recebe um relatório ao fim da safra. Na plataforma de
 \citeonline{campos2021}, os dados ficam em um cartão de memória e precisam ser
-coletados manualmente. 
+coletados manualmente. No sistema proposto, as leituras e as irrigações são
+gravadas em um banco de dados em nuvem e consultadas pelo painel.
 
 A comunicação descreve a tecnologia usada para transmitir os dados. O
 Hydrawise utiliza Wi-Fi; o NetBeat combina Wi-Fi, redes celulares, LoRa e outras
 tecnologias; e o Valley Scheduling depende da conexão à internet dos
 equipamentos integrados. A plataforma de \citeonline{campos2021} usa a rede GSM
-para enviar SMS.
+para enviar SMS. O sistema proposto utiliza o Wi-Fi integrado ao ESP32.
 
 Por fim, a abertura da solução indica se o código e o projeto estão
 disponíveis para adaptação. As três soluções comerciais são proprietárias,
-enquanto a plataforma de \citeonline{campos2021} é de código aberto, o que
-permite substituir sensores e ajustar a lógica de
+enquanto a plataforma de \citeonline{campos2021} e o sistema proposto são de
+código aberto, o que permite substituir sensores e ajustar a lógica de
 irrigação conforme a necessidade.
 
 Em síntese, as soluções comerciais oferecem modelos de decisão mais elaborados
 e suporte técnico, mas são proprietárias e voltadas a escalas específicas. A
 plataforma de \citeonline{campos2021} mostra a viabilidade do controle por
 limiar de umidade com hardware aberto, porém sem acesso remoto aos
-dados.
+dados. O sistema proposto parte dessa mesma ideia e acrescenta o cálculo do volume
+pela FAO-56, o histórico em nuvem e o controle a distância, mas não oferece a
+previsão do tempo, os sensores de planta nem o suporte técnico das soluções
+comerciais.
