@@ -97,9 +97,9 @@
 
 \include{pretextuais/folhaderosto}     %inserindo a folha de rosto
 \setcounter{page}{1}   
-\includepdf{fichacatalografica.pdf}    %ficha catalog.(SÓ NA VERSAO FINAL)
+\IfFileExists{fichacatalografica.pdf}{\includepdf{fichacatalografica.pdf}}{}    %ficha catalog.(SÓ NA VERSAO FINAL)
 \include{pretextuais/folhadeaprovacao}     %folha de aprovação
-\includepdf[scale=0.95]{tcae.pdf}     %termo de autorização (SÓ NO FINAL)
+\IfFileExists{tcae.pdf}{\includepdf[pages=-,scale=0.95]{tcae.pdf}}{}     %termo de autorização (SÓ NO FINAL)
 \includepdf[pages=-,scale=0.96]{ata.pdf} %ata de defesa (SÓ NO FINAL)
 \include{pretextuais/dedicatoria}          %dedicatoria - opcional
 \include{pretextuais/agradecimentos}       %agradecimentos-opcional
