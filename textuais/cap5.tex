@@ -149,6 +149,8 @@ A camada de percepção corresponde ao dispositivo de campo. Ela é uma única c
 
 O dispositivo de campo é formado pelos componentes descritos na fundamentação teórica e listados na Tabela~\ref{tab:componentes}. O ESP32 concentra a leitura dos sensores, o cálculo da irrigação e a comunicação com a API. O sensor de umidade do solo é do tipo resistivo e é ligado a uma entrada analógica do ESP32, o DHT11 usa um pino digital, o display LCD 16x2 se comunica pelo barramento I2C e o módulo relé, ligado a uma saída digital, abre e fecha o circuito de 12~V DC da válvula solenoide.
 
+Os componentes do protótipo foram cedidos pelo Laboratório IFMaker do campus, e por isso o custo real da montagem não é conhecido. Os valores da Tabela~\ref{tab:componentes} são estimativas, obtidas em uma consulta de preços, do que um produtor gastaria para montar o mesmo dispositivo.
+
 \begin{table}[!htbp]
   \centering
   \caption{Componentes do dispositivo de campo}
@@ -271,7 +273,7 @@ O conversor analógico-digital do ESP32 tem 12 bits e entrega valores entre 0 e 
   \item $L_{sat}$ é a tensão de calibração com o sensor imerso em água, que corresponde a 100\% de umidade (V).
 \end{itemize}
 
-O resultado é limitado ao intervalo de 0 a 100\%. No firmware, as tensões de calibração estão configuradas em 2,8~V e 1,2~V, respectivamente, e devem ser ajustadas após a montagem, medindo-se a tensão de saída do sensor seco e imerso em água. O Quadro~\ref{lst:umidade} mostra a aplicação da Equação~\ref{eq:umidade} no firmware.
+O resultado é limitado ao intervalo de 0 a 100\%. As tensões de calibração usadas no firmware, de 2,8~V e 1,2~V, respectivamente, foram medidas pelo autor no sensor montado. A de 0\% foi obtida com o sensor fora da água, e a de 100\%, com o sensor submerso. Essa calibração em dois pontos define os extremos da escala, mas não foi feita com amostras de solo. Por isso, a umidade calculada é relativa e não equivale ao teor de água do solo, e uma calibração com amostras do solo da área tornaria a leitura mais exata. Se o sensor for trocado, as duas tensões devem ser medidas novamente. O Quadro~\ref{lst:umidade} mostra a aplicação da Equação~\ref{eq:umidade} no firmware.
 
 \vspace{0.6\baselineskip}
 \noindent\begin{minipage}{\linewidth}
@@ -853,14 +855,14 @@ O dashboard (Figura~\ref{fig:tela-dashboard}) é a tela principal. No topo, ele 
   \fonte{Elaborado pelo autor}
 \end{figure}
 
-A tela de histórico (Figura~\ref{fig:tela-historico}) apresenta três gráficos, de temperatura do ar, em graus Celsius, de umidade do ar e de umidade do solo, em porcentagem, ao longo do tempo. Os botões no topo escolhem o período exibido, que pode ser as últimas 24 horas, os últimos 7 dias ou os últimos 30 dias. Abaixo dos gráficos, a tabela Histórico de Irrigações lista cada irrigação com a data, a hora, o modo, a duração, o volume total e a umidade do solo antes da irrigação. Na captura, por exemplo, a irrigação automática de 29/10/2026 às 23h38 durou 30 segundos, aplicou 0,51~L e começou com a umidade do solo em 0\%.
+A tela de histórico (Figura~\ref{fig:tela-historico}) apresenta três gráficos, de temperatura do ar, em graus Celsius, de umidade do ar e de umidade do solo, em porcentagem, ao longo do tempo. Os botões no topo escolhem o período exibido, que pode ser as últimas 24 horas, os últimos 7 dias ou os últimos 30 dias. Abaixo dos gráficos, a tabela Histórico de Irrigações lista cada irrigação com a data, a hora, o modo, a duração, o volume total e a umidade do solo antes da irrigação. Na captura, por exemplo, a irrigação automática de 29/10/2026 às 23h38 durou 30 segundos, aplicou 0,51~L e começou com a umidade do solo em 0\%. Os gráficos mostram leituras reais dos sensores do dispositivo, enquanto as irrigações da tabela são simuladas, já que o protótipo não inclui a parte hidráulica (Seção~\ref{sec:prototipo}).
 
 \begin{figure}[!htbp]
   \centering
   \imagemsombra[width=0.80\textwidth]{figuras/Tela_Historico.png}
   \caption{Tela de histórico}
   \label{fig:tela-historico}
-  \fonte{Elaborado pelo autor}
+  \fonte{Elaborado pelo autor, com leituras reais dos sensores e irrigações simuladas}
 \end{figure}
 
 A tela de configurações (Figura~\ref{fig:tela-configuracoes}) é dividida em quatro blocos. O primeiro, visível apenas para o Administrador/Operador, tem os botões Novo usuário e Nova cultura, que abrem as telas de cadastro. O bloco Localização tem o campo da latitude da área, usada no cálculo da radiação extraterrestre, e o botão Salvar Latitude. O bloco Cultura tem as listas de seleção da cultura e da fase de crescimento e o campo do coeficiente de cultura calculado, que não pode ser editado, pois o K$_c$ é obtido do catálogo a partir da cultura e da fase escolhidas (RN13). Na captura, a cultura tomate na fase 3 resulta em um K$_c$ de 0,4, valor cadastrado no catálogo durante os testes. Esse valor está abaixo do indicado pela FAO-56 para a fase intermediária do tomate, de 1,15 \cite{allen1998}, e corresponde a um erro de cadastro no catálogo, discutido na Seção~\ref{sec:discussao}. Por fim, o bloco Parâmetros Agronômicos reúne os campos da umidade mínima do solo, que é o limiar de irrigação, dos espaçamentos entre plantas e entre linhas, da vazão do gotejador, do número de gotejadores por planta e da quantidade total de plantas, usados nas Equações~\ref{eq:volume-planta} a~\ref{eq:tempo-manual}. Os campos da tela foram definidos a partir dos dados que o cálculo da irrigação exige. A latitude é necessária para obter a radiação extraterrestre usada na equação de Hargreaves-Samani \cite{allen1998,hargreaves1985}, a cultura e a fase determinam o K$_c$ \cite{allen1998,albuquerque2021planilha}, e o limiar mínimo segue a abordagem de manejo baseada na umidade do solo \cite{datta2023}. Os espaçamentos, a vazão e o número de gotejadores e de plantas convertem a lâmina em volume e tempo de irrigação. Cada bloco tem o seu próprio botão de salvar, e cada alteração salva gera um comando para o dispositivo.
