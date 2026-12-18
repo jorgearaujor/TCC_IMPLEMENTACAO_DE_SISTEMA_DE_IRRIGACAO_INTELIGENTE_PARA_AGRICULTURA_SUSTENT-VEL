@@ -25,9 +25,9 @@ Os testes foram realizados em bancada, em ambiente controlado. O dispositivo de 
 
 Cada teste foi comprovado por evidências coletadas nas três partes do sistema, o que permite acompanhar um mesmo evento do painel até o dispositivo e de volta. No dispositivo, foram usados os registros (logs) do monitor serial do ESP32, capturados pela Arduino IDE a 115.200 baud, que mostram o que o firmware leu, recebeu e executou. No painel, foram feitas capturas de tela das informações exibidas ao usuário. No banco de dados, foram consultados os documentos gravados no Firestore pelo console do Firebase. Por fim, as respostas da API foram observadas na aba Rede das ferramentas de desenvolvedor do navegador ou em requisições feitas diretamente a ela.
 
-Nos testes T03 a T10, o sensor de umidade do solo não estava inserido na terra no momento da captura dos dados. Por isso, ao contrário do T02, a umidade do solo aparece como 0,0\% nos registros desses testes. Essa leitura não indica falha do sensor, e manteve a umidade abaixo do limiar configurado, condição necessária para os testes da irrigação automática (T05) e do bloqueio sem autorização (T06).
+O sensor de umidade do solo foi testado inserido no solo nas fases iniciais da montagem do protótipo. Nos testes T03 a T10, porém, ele não estava inserido na terra no momento da captura dos dados. Por isso, ao contrário do T02, a umidade do solo aparece como 0,0\% nos registros desses testes. Essa leitura não indica falha do sensor, e manteve a umidade abaixo do limiar configurado, condição necessária para os testes da irrigação automática (T05) e do bloqueio sem autorização (T06).
 
-A Tabela~\ref{tab:parametros-teste} apresenta os parâmetros configurados no painel durante os testes. São esses os valores usados nos cálculos das Equações~\ref{eq:ra} a~\ref{eq:tempo-manual}, e eles servem de referência para interpretar os resultados registrados pelo firmware. Os testes usaram uma cultura já cadastrada no catálogo, o tomate, pois o objetivo era verificar o funcionamento do sistema, e não o manejo de uma cultura específica.
+A Tabela~\ref{tab:parametros-teste} apresenta os parâmetros configurados no painel durante os testes. São esses os valores usados nos cálculos das Equações~\ref{eq:ra} a~\ref{eq:tempo-manual}, e eles servem de referência para interpretar os resultados registrados pelo firmware. Os testes usaram o tomate, cultura cadastrada como exemplo para demonstração, pois o objetivo era verificar o funcionamento do sistema, e não o manejo de uma cultura específica. O produtor pode cadastrar qualquer outra cultura, com o K$_c$ de cada fase. Da mesma forma, a latitude de 0$^{\circ}$ foi usada apenas como exemplo para os cálculos. Em uso real, ela deve ser alterada no painel para a latitude do local onde o dispositivo de campo for instalado (RF16).
 
 \begin{table}[htbp]
   \centering
@@ -40,7 +40,7 @@ A Tabela~\ref{tab:parametros-teste} apresenta os parâmetros configurados no pai
     \hline
     \textbf{Parâmetro} & \textbf{Valor} \\
     \hline
-    Latitude da área ($\varphi$) & 0$^{\circ}$ \\
+    Latitude da área ($\varphi$) & 0$^{\circ}$ (exemplo) \\
     Cultura e fase de desenvolvimento & Tomate, fase 3 \\
     Coeficiente de cultura (K$_c$) & 0,4 \\
     Espaçamento entre plantas ($E_p$) & 0,3~m \\
